@@ -3,7 +3,7 @@
 [简体中文主手册](./README.md) · [Offline Session Checker (`scripts/check_session_json.py`)](./scripts/check_session_json.py) · [Templates](./templates/)
 
 > **30-Second TL;DR**
-> 1. **Official direct billing comes first**: If you have a working international card or US Apple ID and do **not** need a mainland China VAT invoice (普票 / 6% 专票), paying directly on `chatgpt.com` or the App Store is always the cleanest option.
+> 1. **Official direct billing comes first**: If you have a working international card or US Apple ID and do **not** need a mainland China VAT invoice (普票 / 3% 专票), paying directly on `chatgpt.com` or the App Store is always the cleanest option.
 > 2. **No third-party recharge is 100% risk-free**: Avoid shared/pooled accounts, ultra-cheap carded accounts, and any vendor claiming "guaranteed never banned".
 > 3. **Passwordless ≠ Zero-credential**: Never share your OpenAI password, email password, or 2FA codes. If a recharge uses a temporary Session JSON, inspect it locally offline first, never paste it in public chats or order notes, verify your subscription in `Settings → Subscription`, and click **`Log out of all devices`** under `Settings → Security` within 30 seconds.
 
@@ -20,7 +20,7 @@
 | **Official Card Billing** | $20/mo + 1.5–3% FX fee | Your own account | No (English Receipt only) | Stripe decline for CN/HK cards |
 | **US App Store Gift Card** | ~$20–21.5 + gift card markup | Your own account | No | Apple ID lock / tainted gift cards |
 | **Shared / Carded Accounts** | ¥30–110/mo | Shared / stolen | No | High ban rate & chat privacy leak |
-| **Independent Third-Party Recharge** | Transparent RMB rate | Your own independent account | Yes (0-markup 普票 / 6% 专票 for B2B) | Temporary session credential + OpenAI ToS risk |
+| **Independent Third-Party Recharge** | Transparent RMB rate | Your own independent account | Yes (0-markup 普票 / 3% 专票 for B2B) | Temporary session credential + OpenAI ToS risk |
 
 ---
 
@@ -63,7 +63,7 @@ pbpaste | python3 scripts/check_session_json.py
 
 - **Individual / Employee**: Domestic digital general VAT invoice (数电普票, 0% markup) — verify header and payment channel **before paying**.
 - **University / Research Lab**: Public official card (公务卡) or institutional bank transfer with contract + acceptance sheet ([template](./templates/02-enterprise-procurement-acceptance.md)).
-- **Enterprise (5+ Pro seats)**: Corporate bank transfer + contract + **6% special VAT invoice (专票)** ensuring matching contract, payer, and invoice entity ("三流合一").
+- **Enterprise (5+ Pro seats)**: Corporate bank transfer + contract + **3% special VAT invoice (专票)** ensuring matching contract, payer, and invoice entity ("三流合一").
 
 ---
 
@@ -72,7 +72,7 @@ pbpaste | python3 scripts/check_session_json.py
 > Maintained by the independent third-party storefront [PayForGPT](https://payforgpt.com) Delivery & Risk Review Team. PayForGPT is **not** affiliated with, endorsed by, or an authorized reseller of OpenAI, Google, Anthropic, or xAI. Always refer to [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/) and [ChatGPT Pricing](https://chatgpt.com/pricing).
 
 - Trust Center: [Safety Overview](https://payforgpt.com/trust/safe) · [Session Boundary](https://payforgpt.com/trust/session) · [Refund Policy](https://payforgpt.com/trust/refund) · [30-Second Verify](https://payforgpt.com/trust/verify)
-- Invoice & Enterprise Procurement: [Domestic VAT Invoice Hub](https://payforgpt.com/invoices) · [B2B 6% Special VAT](https://payforgpt.com/qiye-caigou)
+- Invoice & Enterprise Procurement: [Domestic VAT Invoice Hub](https://payforgpt.com/invoices) · [B2B 3% Special VAT](https://payforgpt.com/qiye-caigou)
 - Sister Open-Source Repos:
   - [`ai-subscription-codex-invoice-handbook`](https://github.com/siuserxiaowei/ai-subscription-codex-invoice-handbook)
   - [`payforgpt-env-pow-checker`](https://github.com/siuserxiaowei/payforgpt-env-pow-checker)
