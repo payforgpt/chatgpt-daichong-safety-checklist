@@ -184,3 +184,12 @@ flowchart LR
 - [`siuserxiaowei/payforgpt-env-pow-checker`](https://github.com/siuserxiaowei/payforgpt-env-pow-checker) — 浏览器插件：ChatGPT 网络环境与 PoW 降智状态本地检测
 - [`siuserxiaowei/payforgpt-ai-sub-reimburse`](https://github.com/siuserxiaowei/payforgpt-ai-sub-reimburse) — 浏览器插件：AI 订阅账单整理与报销辅助工具
 - [`siuserxiaowei/payforgpt-ai-clean-copy`](https://github.com/siuserxiaowei/payforgpt-ai-clean-copy) — 浏览器插件：AI 对话干净复制与 Markdown 整理工具
+
+---
+
+## 🔐 账号底层归属核验：远离一次性接码号，绑定本人可控实体 SIM
+
+即使订阅付款渠道合规、Session 也已及时撤销，如果账号底层绑定的手机号来自**公共接码平台或他人代收号**，依然会在触发二次风控验证或账号找回时失去控制权。下单或自建主力账号前建议一并核对：
+
+- [AI 平台注册海外实体卡选型与临时接码号 4 步安全换绑清单](https://getgiffgaff.com/guides/ai-sim-card-choice/) — 对比一次性接码号与本人独立实体卡的风控差异，并附已有接码号的安全换绑排查步骤。
+- [giffgaff 6 个自然月保号日历 `.ics` 零登录生成器](https://getgiffgaff.com/tools/keep-number-reminder/) — 纯本地生成 180 天（约 6 个自然月）保号提醒日程文件，避免长期只收验证码忘记触发计费动作而导致停号。
