@@ -4,7 +4,7 @@
 
 **买前防骗红黑榜 · 临时 Session 机制与 30 秒撤销 · 30 秒到账验收 · 4 类退款边界 · 国内普票 / 高校公务卡 / 3% 专票「三流合一」 · 离线本地自检脚本**
 
-[![Last Verified](https://img.shields.io/badge/Last%20Verified-2026--12--07-0f766e?style=flat-square)](#)
+[![Last Verified](https://img.shields.io/badge/Last%20Verified-2026--12--16-0f766e?style=flat-square)](#)
 [![Language](https://img.shields.io/badge/Docs-中文%20%7C%20English-1d4ed8?style=flat-square)](./README.en.md)
 [![Offline Script](https://img.shields.io/badge/Local%20Checker-Zero%20Network%20Python-059669?style=flat-square)](./scripts/check_session_json.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](./LICENSE)
@@ -193,3 +193,16 @@ flowchart LR
 
 - [AI 平台注册海外实体卡选型与临时接码号 4 步安全换绑清单](https://getgiffgaff.com/guides/ai-sim-card-choice/) — 对比一次性接码号与本人独立实体卡的风控差异，并附已有接码号的安全换绑排查步骤。
 - [giffgaff 6 个自然月保号日历 `.ics` 零登录生成器](https://getgiffgaff.com/tools/keep-number-reminder/) — 纯本地生成 180 天（约 6 个自然月）保号提醒日程文件，避免长期只收验证码忘记触发计费动作而导致停号。
+
+---
+
+## 🏢 Enterprise & Cross-Border Team Physical SIM Verification + China Digital VAT Fapiao（`数电普票 / 专票`）
+
+当研发团队、高校课题组或跨境出海企业为 **5 名以上成员**配置独立 ChatGPT / Codex / Claude Code 席位、海外云平台或美港跨境银行账户时，除了订阅本身的发票合规，**底层验证号码的独立归属台账与通信采购报销闭环**同样是内审重点（严禁多人混用同一张接码卡或员工离职带走主验证号）：
+
+| 企业 / 跨境研发高频场景 | 核查要点与财务合规边界 | 配套指南与零登录工具入口 |
+|---|---|---|
+| **团队一人一卡独立号源与交接台账** | 按席位分配未激活全新海外实体 SIM（英国 `+44` / 美国 `+1` / 香港 `+852`），建立「卡号 ICCID ↔ 绑定账号 ↔ 6 个月保号责任人」台账，离职交接无需换绑全部 AI 与代码托管账号 | [企业与跨境团队海外实体 SIM 批量采购与独立号源方案 (`/enterprise/`)](https://getgiffgaff.com/enterprise/) |
+| **海外通信卡国内数电普票 / 专票报销** | 支持国内企业对公转账、高校科研公务卡与单位抬头**数电普票 / 增值税专票**，满足「订单明细 · 支付流水 · 发票抬头」三流合一入账核对 | [海外手机卡国内数电普票 / 专票说明与对公/公务卡报销核对 (`/invoices/`)](https://getgiffgaff.com/invoices/) |
+| **华美银行（East West Bank）与美股/美元账户 `+1` 收码边界** | 区分 VoIP 虚拟号（Google Voice 等常被美资银行与券商短信网关拦截）与原生美国运营商实体 `+1` SIM 在开户 OTP、电汇二次核验与长期漫游收码中的实测边界 | [2026 华美银行与美股/跨境账户美国 `+1` 实体卡收码边界指南](https://getgiffgaff.com/guides/east-west-bank-us-stock-sim-card-2026/) |
+| **11 款免登录海外 SIM & eSIM 纯前端工具箱（英文版）** | 含 9 地区国行/外版机型 eSIM 兼容性速查、英国 BS 7666 邮编校验、`+44` E.164 号码格式化、APN 生成器、漫游资费测算与 180 天 `.ics` 保号提醒（零登录、零上传） | [11 Free No-Login Overseas SIM & eSIM Browser Tools (`/en/tools/`)](https://getgiffgaff.com/en/tools/) |
