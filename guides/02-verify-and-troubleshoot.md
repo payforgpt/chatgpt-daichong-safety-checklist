@@ -28,9 +28,7 @@
 
 ### 场景 C：ChatGPT 突然变笨（降智）、失去联网/推理或无限 Cloudflare 验证循环
 
-![遇到 ChatGPT 降智 / 验证循环？30 秒免费自检 + 5 步恢复路线图](../assets/08-ip-check-5step-recovery.png)
-
-按图中 5 步依次恢复：
+按以下 5 步排查。
 1. **切独享干净出口**：停用共享机房脏 IP 与频繁切换国家；
 2. **清理站点缓存**：清除 `chatgpt.com` 的 Cookie / LocalStorage，临时关闭冲突浏览器扩展；
 3. **核验 DNS / 分流**：确保 `chatgpt.com`、`oaistatic.com`、`auth0.com` 走同一条稳定分流规则；
@@ -39,6 +37,6 @@
 
 ### 场景 D：如何判断是否该从 Plus 升级到 Pro 100 / 200 / 500？
 
-![不花冤枉钱：5 道自测题精准锁定 Plus / Pro 100 / 200 / 500](../assets/05-pro-5question-decision-tree.png)
+先看当前套餐的用量记录，确认是否经常触及上限、哪些任务受影响，再比较升级成本与节省的工时。团队采购还应按相同席位数和周期比较书面含票报价。
 
 > 免费在线自检工具：[`/ip`](https://payforgpt.com/ip)（IP/ASN 检测） · [`/tools/jiangzhi-check`](https://payforgpt.com/tools/jiangzhi-check)（降智与 PoW 自检） · [`/tools/codex-pro-roi-calculator`](https://payforgpt.com/tools/codex-pro-roi-calculator)（Pro 升级回本测算）

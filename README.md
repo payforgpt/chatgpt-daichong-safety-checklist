@@ -2,9 +2,9 @@
 
 # ChatGPT Plus / Pro 代充安全核验、Session 边界与国内报销实战手册（2026）
 
-**买前防骗红黑榜 · 临时 Session 机制与 30 秒撤销 · 30 秒到账验收 · 4 类退款边界 · 国内普票 / 高校公务卡 / 3% 专票「三流合一」 · 离线本地自检脚本**
+**买前防骗红黑榜 · 临时 Session 机制与 30 秒撤销 · 30 秒到账验收 · 4 类退款边界 · 1% 数电普票 / 高校公务卡 / 3% 专票「三流合一」 · 离线本地自检脚本**
 
-[![Last Verified](https://img.shields.io/badge/Last%20Verified-2026--12--17-0f766e?style=flat-square)](#)
+[![Last Verified](https://img.shields.io/badge/Last%20Verified-2026--12--19-0f766e?style=flat-square)](#)
 [![Language](https://img.shields.io/badge/Docs-中文%20%7C%20English-1d4ed8?style=flat-square)](./README.en.md)
 [![Offline Script](https://img.shields.io/badge/Local%20Checker-Zero%20Network%20Python-059669?style=flat-square)](./scripts/check_session_json.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](./LICENSE)
@@ -18,7 +18,7 @@
 > **30 秒核心结论（TL;DR）**
 > 1. **第三方代充不是零风险，也不存在“100% 绝对安全 / 永不封号”**；凡是敢口头承诺“绝对不封号、封号无条件包赔”或远低于官方汇率的渠道，请直接绕开。
 > 2. **“免密码”不等于“零凭证”**：不交账号密码和邮箱密码是底线，但原号免密开通通常需要一次性临时 Session JSON。提交前必须用离线工具自检且**绝不入库/绝不发公开群**，确认到账后 **30 秒内务必在 `Settings → Security` 点击「退出所有设备」** 撤销旧会话（不会取消已生效会员）。
-> 3. **能官方直付优先官方直付**：如果你持有可用的海外信用卡或美区 Apple ID，且**不需要国内企业/高校报销发票**，官方直付永远是最干净的选择；需要无外币卡通道或国内数电普票（0 加点）/ 3% 专票时，再按本手册核验下单。
+> 3. **能官方直付优先官方直付**。如果你持有可用的海外信用卡或美区 Apple ID，且不需要国内报销发票，可以直接向官方订阅。需要开票时，先取得含票报价并让财务核对票种和付款方式。
 
 ---
 
@@ -26,11 +26,11 @@
 
 | 模块 | 文件路径 | 解决什么具体问题 |
 |---|---|---|
-| **总览与 8 张高清图解** | [`README.md`](./README.md) / [`README.en.md`](./README.en.md) | 一页看懂 5 大渠道成本、红黑榜、Session 防线、选档树、报销净成本与降智恢复 |
+| **总览与图解** | [`README.md`](./README.md) / [`README.en.md`](./README.en.md) | 一页看懂 5 大渠道成本、红黑榜、Session 防线、选档对照表、报销净成本与降智恢复 |
 | **专题 1：Session 安全与撤销** | [`guides/01-session-security-and-revoke.md`](./guides/01-session-security-and-revoke.md) | 拆解 `/api/auth/session` JSON 脱敏字段、4 条防骗红线、30 秒撤销全步骤 |
 | **专题 2：到账验收与排障树** | [`guides/02-verify-and-troubleshoot.md`](./guides/02-verify-and-troubleshoot.md) | 30 秒三处核验真到账、开通仍显示 Free 排查、付款被拒与 IP 降智 5 步恢复 |
 | **专题 3：退款与售后留证边界** | [`guides/03-refund-and-dispute-evidence.md`](./guides/03-refund-and-dispute-evidence.md) | 4 类退款场景判定标准、退款时限、脱敏留证包怎么留 |
-| **专题 4：国内开票与报销合规** | [`guides/04-china-invoice-reimbursement.md`](./guides/04-china-invoice-reimbursement.md) | 个人数电普票 0 加点、高校科研公务卡、企业 5 席起 3% 专票「三流合一」避退单 |
+| **专题 4：国内开票与报销合规** | [`guides/04-china-invoice-reimbursement.md`](./guides/04-china-invoice-reimbursement.md) | 1% 数电普票、高校科研公务卡、3% 专票及合同、付款和发票主体核对 |
 | **离线 Python 自检工具** | [`scripts/check_session_json.py`](./scripts/check_session_json.py) | **纯本机零联网运行**：自动校验 Session JSON 完整性、过期时间、是否已有订阅冲突并脱敏输出 |
 | **拿来即用的模板包** | [`templates/`](./templates/) | 买前核验与留证记录单、高校/企业采购情况说明与验收单、Excel CSV 渠道成本测算表 |
 
@@ -42,7 +42,13 @@
 
 ![ChatGPT 代充渠道风险总览：正规原号 vs 共享号 / 黑卡](./assets/01-recharge-channels-risk-matrix.png)
 
-![2026 ChatGPT Plus 五大购买渠道真实成本与隐性坑点全景表](./assets/02-plus-5channels-real-cost.png)
+| 购买渠道 | 比价时应计入 | 付款前核对 |
+|---|---|---|
+| 官网海外信用卡 | 订阅价和换汇费用 | 单位是否接受英文收据 |
+| 美区 App Store 礼品卡 | 礼品卡溢价和未使用余额 | 账号地区及购买凭证 |
+| 第三方虚拟信用卡 | 开卡、充值和月费 | 服务商是否稳定、如何退款 |
+| 低价共享号 | 掉订后重购成本 | 账号归属与隐私风险，建议避开 |
+| PayForGPT 原号代办 | 单独出具的含票报价 | 1% 数电普票或 3% 专票，付款前书面确认 |
 
 ### 一分钟买前决策树（Mermaid）
 
@@ -50,7 +56,7 @@
 flowchart TD
     A["准备开通 ChatGPT Plus / Pro / Codex"] --> B{"有可用海外信用卡 / 美区 Apple ID？"}
     B -- "是，且不需要国内报销发票" --> C["✅ 优先官方直付 chatgpt.com / App Store"]
-    B -- "否，或需要国内普票/3%专票报销" --> D{"对方是否要求交账号密码 / 卖极低价共享号？"}
+    B -- "否，或需要国内发票报销" --> D{"对方是否要求交账号密码 / 卖极低价共享号？"}
     D -- "是" --> E["❌ 立即停止：共享拼车/黑卡高发封号与数据泄露"]
     D -- "否（给本人独立原号按月开通）" --> F{"能否接受提交一次性临时 Session JSON？"}
     F -- "不能接受" --> G["转走海外银行卡 / 亲友代付 / 礼品卡自充路径"]
@@ -62,18 +68,16 @@ flowchart TD
 
 ---
 
-## 二、选档不花冤枉钱：5 道自测题锁定 Plus / Pro 100 / 200 / 500
+## 二、按使用需求选择 Plus / Pro 100 / 200 / 500
 
 升级前务必按真实卡脖子瓶颈逐级选择，避免买了高档位用不满，或者买低档位每周撞限耽误开发交付：
-
-![不花冤枉钱：5 道自测题精准锁定 Plus / Pro 100 / 200 / 500](./assets/05-pro-5question-decision-tree.png)
 
 | 场景 | 建议档位 | 避坑红线 |
 |---|---|---|
 | 日常写作、翻译、查资料、轻度脚本 | **Plus（$20/月）** | 没频繁撞 5 小时冷却窗口前，不必盲目升级 Pro |
 | 每天半天以上 Codex / 大仓库代码重构 | **Pro 100（部分站称 5x / 10x）** | 核清商家商品名与官方档位对照，最终以官方账号页权益为准 |
 | 重度高频 Codex + Ultrafast 加速 | **Pro 200（部分站称 20x）** | Ultrafast 消耗速度远高于 Standard，日常简单问答切勿常开 |
-| 企业/科研团队 5 人以上集中采购 | **走对公签约 + 3% 专票** | 严禁个人私账直接付款再找单位事后补抬头（99% 财务退单） |
+| 企业或科研团队集中采购 | 按实际用量选档并索取含票报价 | 付款前请财务确认合同主体、付款方式与发票抬头 |
 
 ---
 
@@ -85,7 +89,7 @@ flowchart TD
 
 ![ChatGPT Session JSON / Access Token 三步获取图解与字段解析](./assets/03-session-json-3steps.png)
 
-![提交前本地零上传自检 + 开通后一键撤销旧会话全流程](./assets/04-session-security-revoke.png)
+先在本地检查，避免泄露凭证，验收后撤销旧会话。不要把完整会话信息交给客服，也不要把它写入开票或报销材料。
 
 ### 本机零联网自检脚本（推荐开发者直接运行）
 
@@ -124,26 +128,24 @@ pbpaste | python3 scripts/check_session_json.py
 
 如果后续使用中遇到 **模型变笨（降智）/ 频繁 Cloudflare 质询 / 无法加载付款表单**，不要盲目重买账号，按以下 5 步恢复路线排查：
 
-![遇到 ChatGPT 降智 / 验证循环？30 秒免费自检 + 5 步恢复路线图](./assets/08-ip-check-5step-recovery.png)
+检查网络连接 → 清理站点缓存 → 核对 DNS 配置 → 用无插件的浏览器配置复测 → 检查订阅和用量上限。
 
 > 详细排查树（含“网页显示 Plus 但手机 App 仍显示 Free”“`payment was not approved`”等高频报错），见 [`guides/02-verify-and-troubleshoot.md`](./guides/02-verify-and-troubleshoot.md)
 
 ---
 
-## 五、可报销用户必看：为什么「标价低但无票」反而更贵？
+## 五、报销前如何核对含票报价和个人支出
 
-对于职场研发、高校硕博课题组与企业采购而言，**能否合规入账报销**往往直接决定了个人实际自付成本。OpenAI 官方英文 Receipt 没有国内纳税人识别号和税务监制章，大多数国内财务系统会直接退单：
+**个人净支出 = 个人实际垫付金额 − 单位批准的报销金额**。如果选择官方直付，先向财务确认能否使用英文收据。向国内服务商采购时，请按书面含票报价比较总成本。
 
-![为什么「标价低但无票」反而更贵？可报销用户净成本对比图](./assets/06-plus-invoice-net-cost.png)
+> **PayForGPT 开票政策（2026-12-19 核对）**　国内数电普票票面税率 1%，专票票面税率 3%，含票实付金额另行报价（付款前书面确认抬头、类目与开票时间）。开票、采购和售后请通过微信联系 **siuserxiaowei（小伟）**。
 
-![高校科研经费报销：3 条合规路径 vs 2 个退单红线](./assets/07-academic-reimbursement-paths.png)
-
-### 财务不退单的 3 条铁律
-1. **先核通道，再付款**：需要开单位/学校抬头时，付款前必须确认走公务卡、对公转账还是个人抬头通道；个人私账直接付款无法事后强行改开单位抬头。
-2. **核清三流合一要素**：企业采购满 5 席需开 **3% 增值税专用发票**时，确保「合同主体 / 对公打款账户 / 发票抬头」三者一致。
+### 付款前的三项核对
+1. **确认付款方式**。学校公务卡、对公转账和个人垫付适用的报销条件可能不同，请先核对单位要求。
+2. **核对采购主体**。对公采购时，核对合同购方、付款单位和发票抬头是否一致。
 3. **备齐内部审批材料**：可直接使用本仓库提供的 [`templates/02-enterprise-procurement-acceptance.md`](./templates/02-enterprise-procurement-acceptance.md) 采购情况说明与验收单模板。
 
-> 完整国内普票 / 公务卡 / 3% 专票核对清单，见 [`guides/04-china-invoice-reimbursement.md`](./guides/04-china-invoice-reimbursement.md)
+> 完整的 1% 数电普票 / 公务卡 / 3% 专票核对清单，见 [`guides/04-china-invoice-reimbursement.md`](./guides/04-china-invoice-reimbursement.md)
 
 ---
 
@@ -169,12 +171,12 @@ flowchart LR
 
 ### 站内对应权威边界页与免费在线自检工具
 - **信任与售后中心**：[安全全景 (`/trust/safe`)](https://payforgpt.com/trust/safe) · [Session 边界与撤销 (`/trust/session`)](https://payforgpt.com/trust/session) · [退款受理标准 (`/trust/refund`)](https://payforgpt.com/trust/refund) · [30 秒到账核验 (`/trust/verify`)](https://payforgpt.com/trust/verify)
-- **开票与企业采购**：[国内普票 0 加点与报销中心 (`/invoices`)](https://payforgpt.com/invoices) · [企业采购与 3% 专票 (`/qiye-caigou`)](https://payforgpt.com/qiye-caigou)
+- **开票与采购**　[企业采购](https://payforgpt.com/qiye-caigou) · [实验室采购](https://payforgpt.com/lab) · [国内开票与报销](https://payforgpt.com/invoices)
 - **免费在线自检工具（浏览器本地运行）**：[Session 本地自检 (`/tools/session-inspector`)](https://payforgpt.com/tools/session-inspector) · [降智与 PoW 检测 (`/tools/jiangzhi-check`)](https://payforgpt.com/tools/jiangzhi-check) · [订阅成本测算器 (`/tools/subscription-cost-calculator`)](https://payforgpt.com/tools/subscription-cost-calculator) · [实时价格对照 (`/price`)](https://payforgpt.com/price)
 
-### 2026-12 口径更新与延伸入口
+### 开票、采购、售后与相关指南
 
-> **2026-12 开票口径更新**：国内合规企业主体开具的增值税专用发票已统一为 **3% 小规模/小微企业增值税专用发票**（1–4 席数电普票 0 加点当天开；5 席起或企业/高校对公支持 3% 专票、对公转账与盖章合同），旧版“6% 专票”表述已停用。开票与企业采购请付款前加专线微信 `siuserxiaowei`（小伟）核对抬头与付款方式（普通个人订单核单与售后维持客服微信 `TokenBuddy`）。
+> 如需开票，请在付款前通过微信联系 **siuserxiaowei（小伟）**，书面确认票种、抬头、类目、含票实付金额与开票时间。个人订单核对和售后也使用同一微信。
 
 - 开通前核对服务边界、临时 Session 处理方式与售后规则：[PayForGPT 信任与安全说明](https://payforgpt.com/trust)
 - Codex 额度、Plus / Pro 5x / Pro 20x 档位怎么选：[Codex 充值与档位说明](https://payforgpt.com/codex)
