@@ -2,7 +2,7 @@
 
 # ChatGPT Plus / Pro 代充安全核验、Session 边界与国内报销实战手册（2026）
 
-**买前防骗红黑榜 · 临时 Session 机制与 30 秒撤销 · 30 秒到账验收 · 4 类退款边界 · 1% 数电普票 / 高校公务卡 / 3% 专票「三流合一」 · 离线本地自检脚本**
+**买前防骗红黑榜 · 临时 Session 机制与会话撤销 · 到账验收 · 4 类退款边界 · 1% 数电普票 / 高校公务卡 / 3% 专票「三流合一」 · 离线本地自检脚本**
 
 [![Last Verified](https://img.shields.io/badge/Last%20Verified-2026--12--19-0f766e?style=flat-square)](#)
 [![Language](https://img.shields.io/badge/Docs-中文%20%7C%20English-1d4ed8?style=flat-square)](./README.en.md)
@@ -15,9 +15,19 @@
 
 ---
 
-> **30 秒核心结论（TL;DR）**
+## 2026 年 12 月底 AI 订阅风控与支付拒付核对要点（2026-12-26）
+
+- **本周核验结论**：截至 2026-12-26，未发现 OpenAI、Anthropic 或 Google 发布“土区、尼区或 BIN 集体封禁”的官方公告。真实触发源更接近 **地区 + 设备 + 3DS + 发卡行 + 异常用量** 的联合风控，单一地区或 BIN 传言不能替代官方证据。
+- **凭证安全**：远离 Chrome Cookie/Session 自动导出插件、公开群粘贴和要求长期凭证的流程。优先使用本仓离线脚本或浏览器本地检查，完成核验后按官方安全设置撤销旧会话。
+- **免登录免费自检工具**：
+  - [支付拒付检查](https://payforgpt.com/tools/payment-decline-check)
+  - [账号资格预检](https://payforgpt.com/tools/account-precheck)
+  - [Session 本地检查](https://payforgpt.com/tools/session-inspector)
+- **使用边界**：工具只用于解释拒付、资格和会话风险，不提供绕过风控、导出 Cookie 或共享账号的操作。支付与订阅状态仍以平台账户页、发卡行和官方公告为准。
+
+ > **30 秒核心结论（TL;DR）**
 > 1. **第三方代充不是零风险，也不存在“100% 绝对安全 / 永不封号”**；凡是敢口头承诺“绝对不封号、封号无条件包赔”或远低于官方汇率的渠道，请直接绕开。
-> 2. **“免密码”不等于“零凭证”**：不交账号密码和邮箱密码是底线，但原号免密开通通常需要一次性临时 Session JSON。提交前必须用离线工具自检且**绝不入库/绝不发公开群**，确认到账后 **30 秒内务必在 `Settings → Security` 点击「退出所有设备」** 撤销旧会话（不会取消已生效会员）。
+> 2. **“免密码”不等于“零凭证”**：不交账号密码和邮箱密码是底线，但原号免密开通通常需要一次性临时 Session JSON。提交前必须用离线工具自检且**绝不入库/绝不发公开群**，确认到账后应尽快在 `Settings → Security` 点击「退出所有设备」 撤销旧会话（不会取消已生效会员）。
 > 3. **能官方直付优先官方直付**。如果你持有可用的海外信用卡或美区 Apple ID，且不需要国内报销发票，可以直接向官方订阅。需要开票时，先取得含票报价并让财务核对票种和付款方式。
 
 ---
@@ -27,8 +37,8 @@
 | 模块 | 文件路径 | 解决什么具体问题 |
 |---|---|---|
 | **总览与图解** | [`README.md`](./README.md) / [`README.en.md`](./README.en.md) | 一页看懂 5 大渠道成本、红黑榜、Session 防线、选档对照表、报销净成本与降智恢复 |
-| **专题 1：Session 安全与撤销** | [`guides/01-session-security-and-revoke.md`](./guides/01-session-security-and-revoke.md) | 拆解 `/api/auth/session` JSON 脱敏字段、4 条防骗红线、30 秒撤销全步骤 |
-| **专题 2：到账验收与排障树** | [`guides/02-verify-and-troubleshoot.md`](./guides/02-verify-and-troubleshoot.md) | 30 秒三处核验真到账、开通仍显示 Free 排查、付款被拒与 IP 降智 5 步恢复 |
+| **专题 1：Session 安全与撤销** | [`guides/01-session-security-and-revoke.md`](./guides/01-session-security-and-revoke.md) | 拆解 `/api/auth/session` JSON 脱敏字段、4 条防骗红线、会话撤销全步骤 |
+| **专题 2：到账验收与排障树** | [`guides/02-verify-and-troubleshoot.md`](./guides/02-verify-and-troubleshoot.md) | 三处核验订阅状态、开通仍显示 Free 排查、付款被拒与 IP 降智 5 步恢复 |
 | **专题 3：退款与售后留证边界** | [`guides/03-refund-and-dispute-evidence.md`](./guides/03-refund-and-dispute-evidence.md) | 4 类退款场景判定标准、退款时限、脱敏留证包怎么留 |
 | **专题 4：国内开票与报销合规** | [`guides/04-china-invoice-reimbursement.md`](./guides/04-china-invoice-reimbursement.md) | 1% 数电普票、高校科研公务卡、3% 专票及合同、付款和发票主体核对 |
 | **离线 Python 自检工具** | [`scripts/check_session_json.py`](./scripts/check_session_json.py) | **纯本机零联网运行**：自动校验 Session JSON 完整性、过期时间、是否已有订阅冲突并脱敏输出 |
@@ -38,7 +48,7 @@
 
 ## 一、下单前先选对渠道：5 类路径红黑榜与真实成本
 
-很多用户踩坑不是因为“没砍价”，而是**一开始就选错了渠道类型**。官方 ChatGPT Plus 定价为 **$20/月**，Pro 为 **$100 / $200 / $500 / 月**。先看渠道类型红黑榜，再算包含卡费、汇损、余额沉淀和报销抵扣在内的真实账本：
+很多用户踩坑不是因为“没砍价”，而是**一开始就选错了渠道类型**。官方套餐和权益会调整，请前往 [`/price`](https://payforgpt.com/price) 或平台定价页查看实时信息。先看渠道类型红黑榜，再算包含卡费、汇损、余额沉淀和报销抵扣在内的真实账本：
 
 ![ChatGPT 代充渠道风险总览：正规原号 vs 共享号 / 黑卡](./assets/01-recharge-channels-risk-matrix.png)
 
@@ -74,7 +84,7 @@ flowchart TD
 
 | 场景 | 建议档位 | 避坑红线 |
 |---|---|---|
-| 日常写作、翻译、查资料、轻度脚本 | **Plus（$20/月）** | 没频繁撞 5 小时冷却窗口前，不必盲目升级 Pro |
+| 日常写作、翻译、查资料、轻度脚本 | **Plus** | 没频繁撞 5 小时冷却窗口前，不必盲目升级 Pro |
 | 每天半天以上 Codex / 大仓库代码重构 | **Pro 100（部分站称 5x / 10x）** | 核清商家商品名与官方档位对照，最终以官方账号页权益为准 |
 | 重度高频 Codex + Ultrafast 加速 | **Pro 200（部分站称 20x）** | Ultrafast 消耗速度远高于 Standard，日常简单问答切勿常开 |
 | 企业或科研团队集中采购 | 按实际用量选档并索取含票报价 | 付款前请财务确认合同主体、付款方式与发票抬头 |
@@ -97,7 +107,7 @@ flowchart TD
 
 ```bash
 # 方式 1：读取本地临时文件自检（检完建议 rm 删除该临时文件）
-python3 scripts/check_session_json.py /path/to/session.json
+python3 scripts/check_session_json.py <临时文件>
 
 # 方式 2：macOS 直接从剪贴板管道离线自检（不落磁盘）
 pbpaste | python3 scripts/check_session_json.py
@@ -111,7 +121,7 @@ pbpaste | python3 scripts/check_session_json.py
 [OK] 凭证过期时间：2026-12-20T08:00:00Z（剩余约 12.8 天，仍在有效期内）
 [OK] 当前订阅状态：free（无现有 App Store / 网页有效订阅冲突）
 [WARN] 安全提醒：accessToken 属于敏感临时凭证，请勿粘贴到公开群聊或订单备注；
-       确认订阅到账后，请务必在 30 秒内前往 Settings -> Security 点击「Log out of all devices」。
+       确认订阅状态后，请尽快前往 Settings -> Security 点击「Log out of all devices」。
 ```
 
 > 完整字段拆解、4 条防骗红线与 30 秒撤销步骤，详见专题手册：[`guides/01-session-security-and-revoke.md`](./guides/01-session-security-and-revoke.md)
@@ -138,7 +148,7 @@ pbpaste | python3 scripts/check_session_json.py
 
 **个人净支出 = 个人实际垫付金额 − 单位批准的报销金额**。如果选择官方直付，先向财务确认能否使用英文收据。向国内服务商采购时，请按书面含票报价比较总成本。
 
-> **PayForGPT 开票政策（2026-12-19 核对）**　国内数电普票票面税率 1%，专票票面税率 3%，含票实付金额另行报价（付款前书面确认抬头、类目与开票时间）。开票、采购和售后请通过微信联系 **siuserxiaowei（小伟）**。
+> **PayForGPT 开票政策（2026-12-19 核对）**　国内数电普票票面税率 1%，专票票面税率 3%，含票实付金额另行报价（付款前书面确认抬头、类目与开票时间）。开票、采购和售后请以 [PayForGPT 开票与报销页面](https://payforgpt.com/invoices) 的公开流程为准。
 
 ### 付款前的三项核对
 1. **确认付款方式**。学校公务卡、对公转账和个人垫付适用的报销条件可能不同，请先核对单位要求。
@@ -154,8 +164,8 @@ pbpaste | python3 scripts/check_session_json.py
 ```mermaid
 flowchart LR
     S["遇到未到账 / 异常"] --> Q1{"是否先在原站 /order 核对过状态？"}
-    Q1 -- "已扣款未交付 / 开通失败" --> R1["✅ 核实流水后补开或全额原路退回（1-24h / 对公 1-3 工作日）"]
-    Q1 -- "充错档位 / 交付与订单不符" --> R2["✅ 核验订阅页脱敏截图后免费补正或全额退"]
+    Q1 -- "已扣款未交付 / 开通失败" --> R1["✅ 核实流水后按售后条款处理"]
+    Q1 -- "充错档位 / 交付与订单不符" --> R2["✅ 核验订阅页脱敏截图后按条款补正或处理"]
     Q1 -- "有效期内非违规异常掉档" --> R3["🔍 凭原订单号与官方截图核查，交付侧问题按条款补开或按比例退"]
     Q1 -- "已生效后改变主意 / 自身账号违规风控" --> R4["⚠️ 协助排查与给官方申诉路径，不承诺无理由退款或包赔"]
 ```
@@ -170,13 +180,13 @@ flowchart LR
 > **独立第三方声明（Transparency Disclosure）**：本开源手册由独立第三方 AI 订阅与国内合规开票服务站 [PayForGPT](https://payforgpt.com) 交付与风控核验组基于真实核单与排障案例整理维护。PayForGPT 与 OpenAI、Google、Anthropic、xAI **均无任何官方隶属、代理或授权关系**。官方政策与定价始终以 [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/) 与 [chatgpt.com/pricing](https://chatgpt.com/pricing) 为准。
 
 ### 站内对应权威边界页与免费在线自检工具
-- **信任与售后中心**：[安全全景 (`/trust/safe`)](https://payforgpt.com/trust/safe) · [Session 边界与撤销 (`/trust/session`)](https://payforgpt.com/trust/session) · [退款受理标准 (`/trust/refund`)](https://payforgpt.com/trust/refund) · [30 秒到账核验 (`/trust/verify`)](https://payforgpt.com/trust/verify)
+- **信任与售后中心**：[安全全景 (`/trust/safe`)](https://payforgpt.com/trust/safe) · [Session 边界与撤销 (`/trust/session`)](https://payforgpt.com/trust/session) · [退款受理标准 (`/trust/refund`)](https://payforgpt.com/trust/refund) · [到账状态核验 (`/trust/verify`)](https://payforgpt.com/trust/verify)
 - **开票与采购**　[企业采购](https://payforgpt.com/qiye-caigou) · [实验室采购](https://payforgpt.com/lab) · [国内开票与报销](https://payforgpt.com/invoices)
 - **免费在线自检工具（浏览器本地运行）**：[Session 本地自检 (`/tools/session-inspector`)](https://payforgpt.com/tools/session-inspector) · [降智与 PoW 检测 (`/tools/jiangzhi-check`)](https://payforgpt.com/tools/jiangzhi-check) · [订阅成本测算器 (`/tools/subscription-cost-calculator`)](https://payforgpt.com/tools/subscription-cost-calculator) · [实时价格对照 (`/price`)](https://payforgpt.com/price)
 
 ### 开票、采购、售后与相关指南
 
-> 如需开票，请在付款前通过微信联系 **siuserxiaowei（小伟）**，书面确认票种、抬头、类目、含票实付金额与开票时间。个人订单核对和售后也使用同一微信。
+> 如需开票，请在付款前通过 [开票与报销页面](https://payforgpt.com/invoices) 的公开流程书面确认票种、抬头、类目、含票金额与开票时间。
 
 - 开通前核对服务边界、临时 Session 处理方式与售后规则：[PayForGPT 信任与安全说明](https://payforgpt.com/trust)
 - Codex 额度、Plus / Pro 5x / Pro 20x 档位怎么选：[Codex 充值与档位说明](https://payforgpt.com/codex)
